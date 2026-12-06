@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Letters from Positano · Escape Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6EFE4; --paper:#FBF7F0; --ink:#2A2420; --muted:#6E6259;
+  --terra:#B85C38; --terra-d:#8F4126; --blue:#1F3A5F; --gold:#B8893B; --lemon:#E2B93B;
+  --line:#E3D6C3; --ok:#3F6B4E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--ink)}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.45;min-height:100vh;
+  background:radial-gradient(120% 60% at 50% 0%,#FFF9EF 0%,var(--cream) 60%)}
+.wrap{max-width:520px;margin:0 auto;padding:18px 20px 60px}
+header.bar{display:flex;justify-content:space-between;align-items:center;font-family:"Playfair Display",Georgia,serif;
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.clock{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+.clock.over{color:var(--terra)}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:34px;line-height:1.15;margin:26px 0 6px;color:var(--blue)}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:26px;color:var(--blue);margin:22px 0 8px}
+.kicker{font-family:"Playfair Display",Georgia,serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.script{font-family:"Pinyon Script",cursive;font-size:40px;color:var(--terra);line-height:1.1}
+p{margin:10px 0}
+.muted{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;
+  box-shadow:0 1px 0 #fff inset,0 10px 30px -18px rgba(60,40,20,.35)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px 18px;font-family:"Playfair Display",Georgia,serif;font-size:17px;
+  letter-spacing:.04em;background:var(--blue);color:#fff;cursor:pointer;text-align:center;text-decoration:none;margin-top:14px}
+.btn:active{transform:translateY(1px)}
+.btn.terra{background:var(--terra)}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn.small{display:inline-block;width:auto;padding:10px 14px;font-size:14px;margin-top:8px}
+input.code{width:100%;font-family:"Playfair Display",Georgia,serif;font-size:30px;letter-spacing:.28em;text-align:center;text-transform:uppercase;
+  padding:16px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input.code:focus{border-color:var(--gold)}
+.dots{display:flex;justify-content:center;gap:7px;margin:10px 0 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--gold)}
+.msg{min-height:28px;text-align:center;font-style:italic;color:var(--terra);margin-top:10px}
+.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.hint{border-left:3px solid var(--gold);padding:8px 12px;margin:10px 0;background:#FFF8E8;border-radius:0 8px 8px 0}
+.locks{list-style:none;margin:10px 0}
+.locks li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.locks .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;
+  border:1px solid var(--blue);color:var(--blue);flex:none}
+.locks li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.locks a{color:inherit;text-decoration:none;flex:1}
+.envelope{margin:22px auto 6px;width:220px;height:140px;position:relative;background:#EFE2CC;border-radius:6px;
+  box-shadow:0 14px 30px -16px rgba(60,40,20,.5)}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,#E3D2B5 50%) left/50% 100% no-repeat,
+  linear-gradient(to bottom left,transparent 49.5%,#E3D2B5 50%) right/50% 100% no-repeat}
+.envelope .seal{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--terra);
+  color:#fff;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:20px;box-shadow:0 2px 0 var(--terra-d)}
+.success h1{color:var(--ok)}
+.center{text-align:center}
+textarea,input.f{width:100%;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+label{display:block;font-family:"Playfair Display",Georgia,serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.letter{font-style:italic;font-size:22px}
+.personal{background:#fff;border:1px solid var(--gold);border-radius:14px;padding:22px;margin:20px 0}.personal .letter{white-space:pre-wrap}
+.qrbox{display:flex;justify-content:center;margin:14px 0}
+.qrbox img,.qrbox svg{width:200px;height:200px}
+footer{margin-top:40px;text-align:center;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+@media print{
+  body{background:#fff}.noprint{display:none!important}
+  .printcard{border:1px dashed #999;border-radius:0;box-shadow:none;width:9cm;margin:0 auto;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const LOCKS = [{"id": 1, "title": "Elena's Trunk", "kind": "text", "length": 5, "prompt": "An old leather trunk, locked with a five-letter word dial.", "answer": "9e136c2411edca0f7222ede806b4632f8d9b3c91593faade640ed04627bd51be", "hints": ["UmVhZCBUaG9tYXMncyBwb3N0Y2FyZCBjYXJlZnVsbHkuIEhlIHRlbGxzIHlvdSBob3cgZmFyIHRvIG1vdmUgZWFjaCBsZXR0ZXIu", "RWxlbmEncyBuYW1lIGhhcyA1IGxldHRlcnMuIE1vdmUgZXZlcnkgbGV0dGVyIG9mIHRoZSBjb2RlIDUgcGxhY2VzIEJBQ0sgaW4gdGhlIGFscGhhYmV0LiBUaGUgZGVjb2RlciB3aGVlbCBtYWtlcyB0aGlzIGVhc3k6IGxpbmUgdXAgdGhlIGlubmVyIEEgdW5kZXIgdGhlIG91dGVyIEYu", "USBiZWNvbWVzIEwsIEogYmVjb21lcyBFLCBSIGJlY29tZXMgTSwgVCBiZWNvbWVzIE8sIFMgYmVjb21lcyBOLiBUaGUgd29yZCBpcyBMRU1PTi4="], "success": "The trunk creaks open. It smells of lavender and old paper. On top, a garden-gate key with a four-digit padlock... and Elena's flower notebook.", "next": "Open Envelope 2"}, {"id": 2, "title": "The Garden Gate", "kind": "digits", "length": 4, "prompt": "A rusty padlock on the gate to the lemon garden. Four digits.", "answer": "e046caf960312f04890772b836a18c38e2e6833379261195a6a3c25963a68ab9", "hints": ["VGhvbWFzIGNob3NlIGZvdXIgZmxvd2VycyBmcm9tIEVsZW5hJ3Mgbm90ZWJvb2suIEVhY2ggZmxvd2VyIGNhcnJpZXMgYSB0YWcgbnVtYmVyLg==", "TWF0Y2ggZWFjaCBsaW5lIG9mIFRob21hcydzIG5vdGUgdG8gYSBmbG93ZXIncyBtZWFuaW5nOiBmaXJzdCBsb3ZlLCBmYWl0aGZ1bG5lc3MsIGdvb2RieWUgZm9yIG5vdywgZm9yZXZlci4gS2VlcCBoaXMgb3JkZXIu", "TGlsYWMgKDMpLCBWaW9sZXQgKDgpLCBTd2VldCBQZWEgKDEpLCBJdnkgKDkpLiBUaGUgY29kZSBpcyAzODE5Lg=="], "success": "The gate swings open onto the moonlit garden. Under a stone, wrapped in oilcloth: the old plan of Villa Ginestra and a page from Thomas's diary.", "next": "Open Envelope 3"}, {"id": 3, "title": "The Hidden Room", "kind": "text", "length": 7, "prompt": "Which room did Thomas choose? Type the name of the room.", "answer": "56eca0984001e9fb142ef61840f03c7dff53e751f46e71d928dfb98b71516d6d", "hints": ["RmluZCB0aGUgZ2FyZGVuIGRvb3Igd2l0aCB0aGUgcGFpbnRlZCBsZW1vbnMgYWJvdmUgaXQuIFRoYXQgaXMgeW91ciBzdGFydGluZyByb29tLg==", "U3RhcnQgaW4gdGhlIE9yYW5nZXJ5IChib3R0b20gbGVmdCkuIE5vcnRoIGlzIHRoZSB0b3Agb2YgdGhlIHBsYW4uIE1vdmUgb25lIHJvb20gYXQgYSB0aW1lLg==", "T3JhbmdlcnksIEtpdGNoZW4sIFNhbG9uICh0d28gcm9vbXMgbm9ydGgpLCBNdXNpYyBSb29tIChvbmUgZWFzdCksIExpYnJhcnkgKG9uZSBub3J0aCkuIFRoZSBhbnN3ZXIgaXMgTElCUkFSWS4="], "success": "In the library, under the window, a canvas is turned against the wall. Thomas's last painting of the harbour, and a note pinned to the back.", "next": "Open Envelope 4"}, {"id": 4, "title": "The Painting", "kind": "digits", "length": 4, "prompt": "The frame hides a tiny brass lock. Four digits.", "answer": "172a3c568d35f38b91bd10c9a324f00e77abaad6acfc4ad4cca05cfbd7d5f6b6", "hints": ["VGhlIG5vdGUgb24gdGhlIGJhY2sgdGVsbHMgeW91IHdoYXQgdG8gY291bnQsIGFuZCBpbiB3aGljaCBvcmRlci4=", "Q291bnQgb25seSBpbnNpZGUgdGhlIHBhaW50ZWQgZnJhbWU6IGJvYXRzLCB0aGVuIGd1bGxzLCB0aGVuIHN0YXJzLCB0aGVuIGxlbW9ucy4gVGhlIG1vb24gaXMgbm90IGEgc3Rhci4=", "MyBib2F0cywgNSBndWxscywgNyBzdGFycywgNCBsZW1vbnMuIFRoZSBjb2RlIGlzIDM1NzQu"], "success": "A click, and the back of the frame slides away. Folded inside, torn into pieces: the letter Elena never received.", "next": "Open Envelope 5"}, {"id": 5, "title": "The Last Letter", "kind": "text", "length": 10, "prompt": "Where did Thomas wait for Elena on the last morning?", "answer": "4fff91783f2c44afce04356bb0f420465017d5ab29954d592ace01e12506e633", "hints": ["UHV0IHRoZSB0b3JuIHBpZWNlcyBiYWNrIHRvZ2V0aGVyIGZpcnN0LiBUaGUgbGV0dGVyIG9ubHkgbWFrZXMgc2Vuc2Ugd2hvbGUu", "U29tZSBsZXR0ZXJzIGFyZSB3cml0dGVuIGluIGdvbGQgaW5rLiBSZWFkIHRoZW0gaW4gb3JkZXIsIGxpbmUgYnkgbGluZS4=", "VGhlIGdvbGRlbiBsZXR0ZXJzIHNwZWxsIExJR0hUSE9VU0Uu"], "success": "", "next": ""}];
+const SALT = "ginestra1958|";
+const DURATION = 60*60*1000;
+const store = {
+  get(k){try{return localStorage.getItem("pos_"+k)}catch(e){return mem[k]??null}},
+  set(k,v){try{localStorage.setItem("pos_"+k,v)}catch(e){mem[k]=v}},
+  del(k){try{localStorage.removeItem("pos_"+k)}catch(e){delete mem[k]}}
+};
+const mem = {};
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const norm = s => (s||"").toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g,"");
+async function sha(s){
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+const solved = () => JSON.parse(store.get("solved")||"[]");
+function markSolved(id){const s=solved(); if(!s.includes(id)){s.push(id); store.set("solved",JSON.stringify(s));}}
+function startClock(){ if(!store.get("start")) store.set("start", Date.now()); }
+function elapsed(){ const s=+store.get("start"); return s? Date.now()-s : 0; }
+function fmt(ms){ const t=Math.max(0,Math.floor(ms/1000)); return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); }
+function clockHTML(){
+  if(!store.get("start")) return `<span class="clock">60:00</span>`;
+  const left = DURATION - elapsed();
+  return left>=0 ? `<span class="clock" id="clk">${fmt(left)}</span>` : `<span class="clock over" id="clk">+${fmt(-left)}</span>`;
+}
+setInterval(()=>{const c=$("#clk"); if(!c) return; const left=DURATION-elapsed();
+  c.textContent = left>=0? fmt(left) : "+"+fmt(-left); c.classList.toggle("over",left<0);},1000);
+function bar(label){ return `<header class="bar"><span>${label}</span>${clockHTML()}</header>`; }
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function parseHash(){
+  const raw = location.hash.replace(/^#/,"");
+  const [route, q] = raw.split("?");
+  const params = new URLSearchParams(q||"");
+  return {route: route||"start", params};
+}
+function decodeMsg(m){
+  try{
+    const b = m.replace(/-/g,"+").replace(/_/g,"/");
+    const bytes = Uint8Array.from(atob(b), c=>c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }catch(e){return null}
+}
+function encodeMsg(o){
+  const bytes = new TextEncoder().encode(JSON.stringify(o));
+  let bin=""; bytes.forEach(x=>bin+=String.fromCharCode(x));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+
+function viewStart(){
+  const s = solved(); const started = !!store.get("start");
+  app.innerHTML = bar("Villa Ginestra") + `
+  <p class="kicker" style="margin-top:26px">A Valentine's escape game for two</p>
+  <h1>Letters from Positano</h1>
+  <p class="script">Amalfi Coast, 1958</p>
+  <div class="card">
+    <p>In 1958, the painter Thomas Hale hid one last letter for Elena somewhere in this villa. She never found it.</p>
+    <p>You have <b>60 minutes</b> before midnight to find it together.</p>
+    <p class="muted">Each QR card in your envelopes opens a lock on this page. Wrong answers cost nothing. Hints are free, but try without them first.</p>
+    ${started? `<a class="btn" href="#l${Math.min(5,(s.length?Math.max(...s):0)+1)}">Continue</a>` :
+      `<button class="btn terra" id="go">Start the 60-minute clock</button>`}
+  </div>
+  <h2>Your locks</h2>
+  <ul class="locks">${LOCKS.map(L=>`<li class="${s.includes(L.id)?"done":""}"><span class="n">${s.includes(L.id)?"✓":L.id}</span>
+    <a href="#l${L.id}">${esc(L.title)}<br><span class="muted" style="font-size:16px">Envelope ${L.id}</span></a></li>`).join("")}</ul>
+  <footer><a href="#setup">Surprise mode: hide a personal message at the end</a><br><br>
+  <a href="#" id="reset">Reset game</a> · RiadlineStudio</footer>`;
+  const go=$("#go"); if(go) go.onclick=()=>{startClock(); location.hash="#l1";};
+  $("#reset").onclick=e=>{e.preventDefault(); const r=e.currentTarget;
+    if(!r.dataset.armed){r.dataset.armed="1"; r.textContent="Tap again to reset the clock and all locks"; return;}
+    ["start","solved","end"].forEach(k=>store.del(k)); for(let i=1;i<=5;i++)store.del("h"+i); viewStart();};
+}
+
+function viewLock(L, params){
+  startClock();
+  const done = solved().includes(L.id);
+  const shown = +store.get("h"+L.id)||0;
+  app.innerHTML = bar("Lock "+L.id+" of 5") + `
+    <p class="kicker" style="margin-top:26px">Envelope ${L.id}</p>
+    <h1>${esc(L.title)}</h1>
+    <p class="muted">${esc(L.prompt)}</p>
+    <div class="card">
+      <input class="code" id="ans" autocomplete="off" autocapitalize="characters" spellcheck="false"
+        ${L.kind==="digits"?'inputmode="numeric" pattern="[0-9]*"':''} maxlength="${L.length+4}" placeholder="${L.kind==="digits"?"• • • •":""}">
+      <div class="dots" id="dots">${"<i></i>".repeat(L.length)}</div>
+      <button class="btn" id="try">Unlock</button>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div id="hints">${L.hints.slice(0,shown).map((h,i)=>`<div class="hint"><b>Hint ${i+1}.</b> ${esc(decodeURIComponent(escape(atob(h))))}</div>`).join("")}</div>
+    ${shown<L.hints.length? `<button class="btn ghost small" id="hintbtn">${shown===L.hints.length-1?"Reveal the answer":"Show a hint ("+(shown+1)+"/"+L.hints.length+")"}</button>`:""}
+    <footer><a href="#start">All locks</a></footer>`;
+  const ans=$("#ans"), dots=[...document.querySelectorAll("#dots i")];
+  ans.oninput=()=>{const n=norm(ans.value).length; dots.forEach((d,i)=>d.classList.toggle("on",i<n));};
+  const tryIt = async()=>{
+    const v = norm(ans.value);
+    if(!v){ans.focus();return;}
+    if(await sha(SALT+v)===L.answer){ markSolved(L.id); viewSuccess(L, params); }
+    else{ const card=ans.parentElement; card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      const lines=["Not quite... the lock doesn't move.","Close your eyes, breathe, look again.","The lock stays shut. Check every detail."];
+      $("#msg").textContent = lines[Math.floor(Math.random()*lines.length)]; }
+  };
+  $("#try").onclick=tryIt;
+  ans.onkeydown=e=>{if(e.key==="Enter")tryIt();};
+  const hb=$("#hintbtn");
+  if(hb) hb.onclick=()=>{ const last = shown===L.hints.length-1;
+    if(last && !hb.dataset.armed){ hb.dataset.armed="1"; hb.textContent="Tap again: this shows the answer"; return; }
+    store.set("h"+L.id, shown+1); viewLock(L, params); };
+  if(done){ $("#msg").innerHTML = `<span style="color:var(--ok)">Already unlocked.</span> <a href="#" id="again">See what you found</a>`;
+    $("#again").onclick=e=>{e.preventDefault(); viewSuccess(L, params);} }
+  setTimeout(()=>ans.focus(),150);
+}
+
+function viewSuccess(L, params){
+  if(L.id===5) return viewEnding(params);
+  app.innerHTML = bar("Lock "+L.id+" of 5") + `
+    <div class="success center">
+      <p class="kicker" style="margin-top:26px">Unlocked</p>
+      <h1>${esc(L.title)}</h1>
+      <p class="letter">${esc(L.success)}</p>
+      <div class="envelope"><span class="seal">${L.id+1}</span></div>
+      <h2>${esc(L.next)}</h2>
+      <p class="muted">Then scan the QR card inside it.</p>
+      <a class="btn" href="#l${L.id+1}">I've opened it · go to Lock ${L.id+1}</a>
+    </div>
+    <footer><a href="#start">All locks</a></footer>`;
+  window.scrollTo(0,0);
+}
+
+function viewEnding(params){
+  const t = elapsed();
+  if(!store.get("end")) store.set("end", t);
+  const took = +store.get("end") || t;
+  const m = params.get("m"); const P = m? decodeMsg(m) : null;
+  app.innerHTML = bar("The last letter") + `
+    <div class="center">
+      <p class="kicker" style="margin-top:26px">You found it</p>
+      <h1>The Last Letter</h1>
+      <p class="script">at the lighthouse, at dawn</p>
+    </div>
+    <div class="card letter">
+      <p>"...I will wait for you at the lighthouse at dawn, with a ring in my pocket and the whole sea in front of us. If you come, we sail together. If you don't, I will love you from the other side of it. &mdash; T."</p>
+    </div>
+    <p>The letter never reached Elena. But the lighthouse keeper's logbook for 15 June 1958 has one more line:</p>
+    <p class="letter center" style="margin:16px 0">"6:10 a.m. A young woman ran up all 112 steps. The American was still here. She said yes."</p>
+    <p>Elena and Thomas were married on the terrace of Villa Ginestra the following spring.</p>
+    <div class="card center">
+      <p class="kicker">Your time</p>
+      <h2 style="margin:6px 0">${took<=DURATION? fmt(took) : "60:00 +"+fmt(took-DURATION)}</h2>
+      <p class="muted">${took<=DURATION? "Before midnight. Well done, you two." : "A little past midnight... love is never late."}</p>
+    </div>
+    ${P? `<p class="kicker center" style="margin-top:26px">One more letter was hidden tonight</p>
+      <div class="personal"><p class="script" style="font-size:34px">${esc(P.to?("Dear "+P.to+","):"My love,")}</p><p class="letter">${esc(P.msg||"")}</p>
+      <p class="script" style="text-align:right;font-size:30px">${esc(P.from||"")}</p></div>`
+      : `<div class="card"><p class="letter">Now it's your turn. Take the blank "Last Letter" page from your kit and write each other the letter you would hide in a villa for seventy years.</p></div>`}
+    <p class="center script" style="font-size:44px;margin-top:20px">Happy Valentine's Day</p>
+    <footer><a href="#start">All locks</a> · Print your certificate from the kit · RiadlineStudio</footer>`;
+  window.scrollTo(0,0);
+}
+
+function viewSetup(){
+  app.innerHTML = bar("Surprise mode") + `
+    <p class="kicker" style="margin-top:26px">For the organiser only</p>
+    <h1>Hide your own letter</h1>
+    <p>Write a message for your partner. It will appear on their phone only after you both open the final lock.</p>
+    <div class="card noprint">
+      <label for="to">Their name</label><input class="f" id="to" maxlength="40" placeholder="e.g. Sophie">
+      <label for="msg">Your message</label><textarea id="msgt" rows="6" maxlength="400" placeholder="Write it like Thomas would..."></textarea>
+      <label for="from">Signed</label><input class="f" id="from" maxlength="40" placeholder="e.g. Your James">
+      <button class="btn terra" id="make">Create my secret Lock 5 card</button>
+    </div>
+    <div id="out"></div>
+    <footer class="noprint"><a href="#start">Back to the game</a></footer>`;
+  $("#make").onclick=()=>{
+    const o={to:$("#to").value.trim(), msg:$("#msgt").value.trim(), from:$("#from").value.trim()};
+    if(!o.msg){$("#msgt").focus();return;}
+    const url = location.origin+location.pathname+"#l5?m="+encodeMsg(o);
+    let qrsvg = "";
+    try{ const qr = qrcode(0,"M"); qr.addData(url); qr.make(); qrsvg = qr.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){ qrsvg = "<p>QR code unavailable: use the link below.</p>"; }
+    $("#out").innerHTML = `<div class="card printcard center">
+        <p class="kicker">Envelope 5</p><h2 style="margin:4px 0">Lock 5 · The Last Letter</h2>
+        <div class="qrbox">${qrsvg}</div>
+        <p class="muted" style="font-size:16px">Scan to open the final lock</p></div>
+      <div class="noprint"><p>Print this card and put it in <b>Envelope 5</b> in place of the printed Lock 5 card. Don't scan it yourself before the game, or the surprise is gone!</p>
+      <button class="btn" onclick="window.print()">Print this card</button>
+      <button class="btn ghost" id="copy">Copy the link instead</button></div>`;
+    $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(url);$("#copy").textContent="Link copied";}catch(e){prompt("Copy this link:",url);}};
+  };
+}
+
+function route(){
+  const {route, params} = parseHash();
+  const m = route.match(/^l([1-5])$/);
+  if(m) return viewLock(LOCKS[+m[1]-1], params);
+  if(route==="setup") return viewSetup();
+  viewStart();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
